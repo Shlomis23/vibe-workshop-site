@@ -7,19 +7,23 @@
   <meta name="description" content="משימת חקר מקדימה לסדנה על בניית אתרי ווב באמצעות vibe coding" />
   <style>
     :root {
-      --bg: #0b1020;
-      --bg-soft: #121933;
-      --card: rgba(255,255,255,0.08);
-      --card-border: rgba(255,255,255,0.12);
-      --text: #f3f6ff;
-      --muted: #b6c0db;
-      --primary: #7c9cff;
-      --primary-hover: #93adff;
-      --secondary: rgba(255,255,255,0.08);
-      --success: #35c48b;
-      --warning: #ffcc66;
-      --shadow: 0 20px 50px rgba(0,0,0,0.25);
-      --radius: 22px;
+      --bg: #f6f8ff;
+      --bg-accent: #eef4ff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-strong: #ffffff;
+      --border: rgba(91, 114, 187, 0.14);
+      --text: #1d2440;
+      --muted: #5f6c97;
+      --primary: #6c63ff;
+      --primary-hover: #5a52eb;
+      --secondary: #eef1ff;
+      --secondary-hover: #e5e9ff;
+      --success: #1f9d72;
+      --warning: #d48806;
+      --shadow: 0 18px 45px rgba(92, 102, 160, 0.12);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
     }
 
     * {
@@ -29,128 +33,184 @@
     html, body {
       margin: 0;
       padding: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(124,156,255,0.18), transparent 25%),
-        radial-gradient(circle at top left, rgba(53,196,139,0.10), transparent 20%),
-        linear-gradient(180deg, #0a0f1d 0%, #111831 100%);
-      color: var(--text);
       min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(108, 99, 255, 0.14), transparent 22%),
+        radial-gradient(circle at 15% 10%, rgba(65, 214, 188, 0.18), transparent 18%),
+        radial-gradient(circle at 90% 85%, rgba(255, 140, 102, 0.16), transparent 18%),
+        linear-gradient(180deg, #f9fbff 0%, #eef4ff 100%);
     }
 
     body {
-      padding: 32px 18px 60px;
+      padding: 28px 18px 56px;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 22px;
-      align-items: stretch;
-      margin-bottom: 24px;
-    }
-
-    .hero-main,
-    .hero-side,
-    .card,
-    .example-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .hero,
+    .section-card,
+    .example-card,
+    .tips-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
-    .hero-main {
-      padding: 30px;
+    .hero {
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      left: -60px;
+      bottom: -100px;
+      background: radial-gradient(circle, rgba(108, 99, 255, 0.18), transparent 65%);
+      pointer-events: none;
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 13px;
-      color: #dfe7ff;
-      background: rgba(124,156,255,0.16);
-      border: 1px solid rgba(124,156,255,0.25);
       padding: 8px 12px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      background: #eef0ff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 14px;
     }
 
     h1 {
       margin: 0 0 12px;
-      font-size: 42px;
+      font-size: 44px;
       line-height: 1.08;
       letter-spacing: -0.8px;
+      max-width: 12ch;
     }
 
-    .subtitle {
+    .hero-text {
       margin: 0;
       font-size: 18px;
-      line-height: 1.7;
-      color: var(--muted);
-      max-width: 60ch;
-    }
-
-    .hero-side {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .mini-title {
-      font-size: 16px;
-      margin: 0 0 10px;
-      color: #ffffff;
-    }
-
-    .mini-list {
-      margin: 0;
-      padding-right: 18px;
-      color: var(--muted);
       line-height: 1.8;
-      font-size: 15px;
+      color: var(--muted);
+      max-width: 64ch;
     }
 
-    .deadline {
-      margin-top: 8px;
-      background: rgba(53,196,139,0.12);
-      border: 1px solid rgba(53,196,139,0.25);
-      color: #dff8ee;
-      padding: 14px 16px;
+    .hero-note {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 12px 14px;
       border-radius: 16px;
+      background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(65,214,188,0.12));
+      color: #32406b;
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.7;
+      border: 1px solid rgba(108,99,255,0.12);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .card {
-      padding: 26px;
+    .section-card {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      margin-bottom: 22px;
     }
 
     .section-title {
       margin: 0 0 10px;
-      font-size: 26px;
+      font-size: 30px;
+      letter-spacing: -0.3px;
     }
 
-    .section-text {
-      margin: 0 0 22px;
+    .section-subtitle {
+      margin: 0 0 24px;
       color: var(--muted);
       line-height: 1.8;
+      font-size: 16px;
+      max-width: 72ch;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .example-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: rgba(255,255,255,0.92);
+    }
+
+    .example-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #20274b;
+    }
+
+    .example-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
       font-size: 15px;
+    }
+
+    .example-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f1f4ff;
+      color: #5d57d8;
+    }
+
+    .tips-card {
+      margin-top: 18px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(248,250,255,0.96));
+    }
+
+    .tips-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .tips-card ul {
+      margin: 0;
+      padding-right: 18px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-panel,
+    .side-panel {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(92, 102, 160, 0.08);
     }
 
     .field {
@@ -162,31 +222,32 @@
       margin-bottom: 8px;
       font-size: 15px;
       font-weight: bold;
-      color: #ffffff;
+      color: #20274b;
     }
 
     textarea {
       width: 100%;
       min-height: 118px;
       resize: vertical;
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid rgba(108, 99, 255, 0.16);
       border-radius: 16px;
       padding: 16px;
       font-size: 15px;
-      line-height: 1.7;
-      background: rgba(7, 11, 24, 0.45);
+      line-height: 1.75;
+      background: #fbfcff;
       color: var(--text);
       outline: none;
-      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     textarea::placeholder {
-      color: #95a0c0;
+      color: #8a94b8;
     }
 
     textarea:focus {
-      border-color: rgba(124,156,255,0.7);
-      background: rgba(7, 11, 24, 0.7);
+      border-color: rgba(108, 99, 255, 0.42);
+      box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.08);
+      background: #ffffff;
     }
 
     .actions {
@@ -203,32 +264,36 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
     button:hover {
       transform: translateY(-1px);
     }
 
-    button.primary {
+    .primary {
       background: var(--primary);
-      color: #0b1020;
+      color: white;
+      box-shadow: 0 10px 24px rgba(108,99,255,0.22);
     }
 
-    button.primary:hover {
+    .primary:hover {
       background: var(--primary-hover);
     }
 
-    button.secondary {
+    .secondary {
       background: var(--secondary);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.12);
+      color: #33406d;
     }
 
-    button.ghost {
+    .secondary:hover {
+      background: var(--secondary-hover);
+    }
+
+    .ghost {
       background: transparent;
       color: var(--muted);
-      border: 1px dashed rgba(255,255,255,0.16);
+      border: 1px dashed rgba(108,99,255,0.24);
     }
 
     .status {
@@ -239,206 +304,246 @@
     }
 
     .status.success {
-      color: #b8f1dc;
+      color: var(--success);
     }
 
     .status.warning {
-      color: #ffe3a0;
+      color: var(--warning);
     }
 
-    .examples {
-      display: grid;
-      gap: 14px;
-    }
-
-    .example-card {
+    .mini-box {
+      border-radius: 18px;
       padding: 18px;
+      background: linear-gradient(180deg, #f8faff, #f2f6ff);
+      border: 1px solid rgba(108,99,255,0.10);
+      margin-bottom: 14px;
     }
 
-    .example-card h3 {
+    .mini-box h3 {
       margin: 0 0 8px;
       font-size: 17px;
     }
 
-    .example-card p {
+    .mini-box p,
+    .mini-box ul {
       margin: 0;
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 14px;
-    }
-
-    .tips {
-      margin-top: 18px;
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .tips h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-    }
-
-    .tips ul {
-      margin: 0;
-      padding-right: 18px;
       color: var(--muted);
       line-height: 1.8;
       font-size: 14px;
     }
 
+    .mini-box ul {
+      padding-right: 18px;
+    }
+
     .footer-note {
-      margin-top: 22px;
-      color: #9eabc9;
+      margin-top: 12px;
+      color: #7b88ad;
       font-size: 13px;
       line-height: 1.8;
     }
 
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @media (max-width: 900px) {
-      .hero,
-      .grid {
-        grid-template-columns: 1fr;
+      h1 {
+        font-size: 36px;
       }
 
-      h1 {
-        font-size: 34px;
+      .examples-grid,
+      .form-layout {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 560px) {
       body {
-        padding: 18px 12px 40px;
+        padding: 16px 12px 40px;
       }
 
-      .hero-main,
-      .hero-side,
-      .card {
+      .hero,
+      .section-card,
+      .form-panel,
+      .side-panel {
         padding: 20px;
       }
 
       h1 {
-        font-size: 29px;
+        font-size: 30px;
       }
 
-      .subtitle {
+      .hero-text,
+      .section-subtitle {
         font-size: 16px;
+      }
+
+      .actions {
+        flex-direction: column;
       }
 
       button {
         width: 100%;
       }
+    }
 
-      .actions {
-        flex-direction: column;
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      button {
+        transition: none;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <section class="hero">
-      <div class="hero-main">
-        <div class="eyebrow">סדנה מקדימה | Vibe Coding לאתרי ווב</div>
-        <h1>מוצאים פער אמיתי ובונים לו פתרון</h1>
-        <p class="subtitle">
-          לפני הסדנה, אני רוצה שתזהו משהו בחיים שלכם שמתבצע היום בצורה ידנית,
-          מסורבלת או מתסכלת — ותחשבו איך אתר ווב פשוט יכול לשפר אותו.
-          המטרה היא לא להמציא אפליקציה מגניבה, אלא למצוא בעיה ששווה לפתור.
-        </p>
+    <section class="hero reveal">
+      <div class="eyebrow">סדנה מקדימה | Vibe Coding לאתרי ווב</div>
+      <h1>לא מגיעים עם רעיון. מגיעים עם פער.</h1>
+      <p class="hero-text">
+        לפני הסדנה, אני רוצה שתזהו משהו בחיים שלכם שמתבצע היום בצורה ידנית,
+        מסורבלת או מתסכלת — ותחשבו איך אתר ווב פשוט יכול לשפר אותו.
+        המטרה היא לא להמציא אפליקציה מגניבה, אלא למצוא בעיה ששווה לפתור.
+      </p>
+      <div class="hero-note">
+        בסדנה עצמה ניקח פער אמיתי, נאפיין אותו, ונבנה עבורו פתרון בווב באמצעות vibe coding.
       </div>
-
-      <aside class="hero-side">
-        <div>
-          <h2 class="mini-title">מה צריך להביא לסדנה?</h2>
-          <ul class="mini-list">
-            <li>פער אחד אמיתי מהחיים האישיים או מהעבודה</li>
-            <li>תיאור קצר של המצב היום</li>
-            <li>מה מתסכל או לא יעיל בתהליך</li>
-            <li>איך פתרון טוב היה נראה</li>
-          </ul>
-        </div>
-
-        <div class="deadline">
-          תחשבו פשוט: מה אתם עושים שוב ושוב, איפה אתם מתפזרים,
-          ואיזה כלי קטן היה יכול לחסוך לכם זמן, בלגן או חיכוך.
-        </div>
-      </aside>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h2 class="section-title">משימת החקר שלכם</h2>
-        <p class="section-text">
-          מלאו את שלוש השאלות. אפשר לשמור את הרעיון במכשיר שלכם,
-          ואפשר גם לשלוח אותו לעצמכם בוואטסאפ כדי להגיע איתו מוכן לסדנה.
-        </p>
+    <section class="section-card reveal">
+      <h2 class="section-title">דוגמאות לפערים שאתר ווב יכול לפתור</h2>
+      <p class="section-subtitle">
+        לפני שאתם ממלאים את משימת החקר, הנה כמה כיוונים טובים. הרעיון הוא לא להעתיק דוגמה,
+        אלא להבין איזה סוג של בעיה שווה להפוך לכלי.
+      </p>
 
-        <div class="field">
-          <label for="q1">1. מה אני עושה היום?</label>
-          <textarea id="q1" placeholder="למשל: אני מנהל משימות בכמה מקומות שונים, חלק בוואטסאפ, חלק בפתקים וחלק בראש..."></textarea>
-        </div>
+      <div class="examples-grid">
+        <article class="example-card reveal">
+          <div class="example-badge">פרודוקטיביות אישית</div>
+          <h3>דברים שמתפזרים בין כמה מקומות</h3>
+          <p>
+            משימות, מעקב אימונים, שקילות, הרגלים, רעיונות, רשימות קנייה, או הוצאות —
+            היום זה מפוזר בין פתקים, צילומי מסך, וואטסאפ וזיכרון.
+          </p>
+        </article>
 
-        <div class="field">
-          <label for="q2">2. מה מתסכל בזה?</label>
-          <textarea id="q2" placeholder="למשל: אני שוכח דברים, אין לי תמונה מסודרת, ואני מבזבז זמן על חיפוש ומעקב..."></textarea>
-        </div>
+        <article class="example-card reveal">
+          <div class="example-badge">שגרות שחוזרות על עצמן</div>
+          <h3>משהו שאתם כל פעם מסדרים מחדש ידנית</h3>
+          <p>
+            תכנון שבוע, מעקב אחרי משימות, ניהול מעקבים, רשימת דברים שצריך לבדוק,
+            או כל תהליך קטן שחוזר שוב ושוב ויוצר חיכוך.
+          </p>
+        </article>
 
-        <div class="field">
-          <label for="q3">3. איך זה היה נראה אם זה היה מושלם?</label>
-          <textarea id="q3" placeholder="למשל: אתר פשוט שבו אני מזין הכל במקום אחד, רואה סדר עדיפויות, ומסמן בקלות מה נסגר ומה דורש מעקב..."></textarea>
-        </div>
+        <article class="example-card reveal">
+          <div class="example-badge">קבלת החלטות</div>
+          <h3>קשה לדעת מה חשוב עכשיו</h3>
+          <p>
+            יש עומס, יש בלגן, ואתם לא תמיד יודעים מה קודם, מה נדחה יותר מדי,
+            או מה בכלל נשכח. אתר טוב יכול להפוך את זה לתמונה ברורה.
+          </p>
+        </article>
 
-        <div class="actions">
-          <button class="primary" onclick="saveIdea()">שמור לי את הרעיון</button>
-          <button class="secondary" onclick="sendToWhatsApp()">שלח לעצמי בוואטסאפ</button>
-          <button class="ghost" onclick="clearIdea()">נקה הכל</button>
-        </div>
-
-        <div id="status" class="status"></div>
-
-        <div class="footer-note">
-          שימו לב: השמירה המקומית נשמרת רק באותו מכשיר ובאותו דפדפן.
-          שליחה לוואטסאפ פותחת הודעה מוכנה מראש — אתם בוחרים למי לשלוח ולוחצים שליחה.
-        </div>
+        <article class="example-card reveal">
+          <div class="example-badge">חיים אישיים</div>
+          <h3>משהו קטן שהיה חוסך לכם זמן או אנרגיה</h3>
+          <p>
+            מעקב אחרי תורים, מטלות בבית, משימות אישיות, כסף, בריאות,
+            תוכן שאתם רוצים לצרוך, או כל דבר שהיום עובד בצורה לא נוחה.
+          </p>
+        </article>
       </div>
 
-      <div>
-        <div class="examples">
-          <div class="example-card">
-            <h3>מעקב אישי שמתפזר</h3>
-            <p>
-              אימונים, שקילות, קריאה, הוצאות, מעקב שתייה או הרגלים —
-              היום זה לרוב מפוזר בין פתקים, צילומי מסך וזיכרון.
-            </p>
+      <div class="tips-card reveal">
+        <h3>איך מזהים פער טוב?</h3>
+        <ul>
+          <li>זה משהו שחוזר על עצמו</li>
+          <li>זה יוצר חיכוך, בזבוז זמן או עומס מנטלי</li>
+          <li>היום אתם מנהלים את זה בצורה ידנית או מפוזרת</li>
+          <li>פתרון פשוט באמת היה גורם לכם להשתמש בו</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card reveal">
+      <h2 class="section-title">משימת החקר שלכם</h2>
+      <p class="section-subtitle">
+        עכשיו, אחרי שראיתם דוגמאות, מלאו את שלוש השאלות. אפשר לשמור את הרעיון על המכשיר שלכם,
+        ואפשר גם לשלוח אותו לעצמכם בוואטסאפ כדי להגיע איתו מוכן לסדנה.
+      </p>
+
+      <div class="form-layout">
+        <div class="form-panel reveal">
+          <div class="field">
+            <label for="q1">1. מה אני עושה היום?</label>
+            <textarea id="q1" placeholder="למשל: אני מנהל משימות בכמה מקומות שונים, חלק בוואטסאפ, חלק בפתקים וחלק בראש..."></textarea>
           </div>
 
-          <div class="example-card">
-            <h3>דברים שחוזרים על עצמם</h3>
-            <p>
-              תכנון שבוע, רשימות קנייה, מעקב אחרי משימות, מעקב אחרי פניות,
-              או משהו שאתם כל פעם "מסדרים מחדש" ידנית.
-            </p>
+          <div class="field">
+            <label for="q2">2. מה מתסכל בזה?</label>
+            <textarea id="q2" placeholder="למשל: אני שוכח דברים, אין לי תמונה מסודרת, ואני מבזבז זמן על חיפוש ומעקב..."></textarea>
           </div>
 
-          <div class="example-card">
-            <h3>חוסר בהירות והחלטות</h3>
-            <p>
-              קשה לדעת מה חשוב עכשיו, מה נדחה יותר מדי, או מה בכלל נשכח.
-              אתר טוב יכול להפוך בלגן לתמונה ברורה.
-            </p>
+          <div class="field">
+            <label for="q3">3. איך זה היה נראה אם זה היה מושלם?</label>
+            <textarea id="q3" placeholder="למשל: אתר פשוט שבו אני מזין הכל במקום אחד, רואה סדר עדיפויות, ומסמן בקלות מה נסגר ומה דורש מעקב..."></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="primary" onclick="saveIdea()">שמור לי את הרעיון</button>
+            <button class="secondary" onclick="sendToWhatsApp()">שלח לעצמי בוואטסאפ</button>
+            <button class="ghost" onclick="clearIdea()">נקה הכל</button>
+          </div>
+
+          <div id="status" class="status"></div>
+
+          <div class="footer-note">
+            השמירה המקומית נשמרת רק באותו מכשיר ובאותו דפדפן.
+            שליחה לוואטסאפ פותחת הודעה מוכנה מראש — אתם בוחרים למי לשלוח ולוחצים שליחה.
           </div>
         </div>
 
-        <div class="tips">
-          <h3>איך לזהות פער טוב?</h3>
-          <ul>
-            <li>זה משהו שחוזר על עצמו</li>
-            <li>זה גוזל זמן או יוצר חיכוך</li>
-            <li>היום אתם מנהלים את זה ידנית</li>
-            <li>פתרון פשוט באמת היה משפר לכם את היום</li>
-          </ul>
-        </div>
+        <aside class="side-panel reveal">
+          <div class="mini-box">
+            <h3>מה להביא לסדנה?</h3>
+            <p>
+              פער אחד אמיתי, תיאור קצר של המצב היום, מה לא עובד טוב,
+              ואיך פתרון טוב היה נראה.
+            </p>
+          </div>
+
+          <div class="mini-box">
+            <h3>מה לא לבחור?</h3>
+            <ul>
+              <li>רעיון גנרי שאין לו קשר אליכם</li>
+              <li>אפליקציה “מגניבה” בלי בעיה אמיתית</li>
+              <li>משהו ענק ומסובך מדי לשלב הראשון</li>
+            </ul>
+          </div>
+
+          <div class="mini-box">
+            <h3>שאלת כיוון טובה</h3>
+            <p>
+              מה בחיים שלכם הייתם שמחים להפסיק לנהל בפתקים, בראש,
+              או בשרשרת הודעות?
+            </p>
+          </div>
+        </aside>
       </div>
     </section>
   </div>
@@ -458,9 +563,7 @@
       const status = document.getElementById("status");
       status.textContent = message;
       status.className = "status";
-      if (type) {
-        status.classList.add(type);
-      }
+      if (type) status.classList.add(type);
     }
 
     function saveIdea() {
@@ -489,7 +592,6 @@
         document.getElementById("q1").value = data.current || "";
         document.getElementById("q2").value = data.pain || "";
         document.getElementById("q3").value = data.ideal || "";
-
         setStatus("מצאתי טיוטה שמורה מהפעם הקודמת.", "success");
       } catch (error) {
         console.error("Failed to load saved idea:", error);
@@ -530,7 +632,32 @@ ${data.ideal || "-"}`;
       setStatus("נפתחה הודעה מוכנה בוואטסאפ.", "success");
     }
 
-    window.addEventListener("DOMContentLoaded", loadIdea);
+    function setupRevealAnimations() {
+      const elements = document.querySelectorAll(".reveal");
+
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      });
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadIdea();
+      setupRevealAnimations();
+    });
   </script>
 </body>
 </html>
