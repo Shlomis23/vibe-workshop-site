@@ -7,23 +7,30 @@
   <meta name="description" content="משימת חקר מקדימה לסדנה על בניית אתרי ווב באמצעות vibe coding" />
   <style>
     :root {
-      --bg: #f6f8ff;
-      --bg-accent: #eef4ff;
+      --bg: #f7f9ff;
+      --bg-2: #eef4ff;
       --surface: rgba(255, 255, 255, 0.88);
       --surface-strong: #ffffff;
-      --border: rgba(91, 114, 187, 0.14);
-      --text: #1d2440;
-      --muted: #5f6c97;
+      --surface-soft: #f8fbff;
+      --border: rgba(95, 108, 151, 0.16);
+      --text: #1c2540;
+      --muted: #62709d;
       --primary: #6c63ff;
       --primary-hover: #5a52eb;
-      --secondary: #eef1ff;
-      --secondary-hover: #e5e9ff;
-      --success: #1f9d72;
+      --primary-soft: rgba(108, 99, 255, 0.10);
+      --teal: #28c7b7;
+      --orange: #ff8c66;
+      --yellow: #ffcf5a;
+      --success: #169b6b;
       --warning: #d48806;
-      --shadow: 0 18px 45px rgba(92, 102, 160, 0.12);
-      --radius-xl: 26px;
-      --radius-lg: 20px;
+      --danger: #d64545;
+      --shadow-lg: 0 24px 60px rgba(85, 98, 157, 0.14);
+      --shadow-md: 0 14px 34px rgba(85, 98, 157, 0.10);
+      --shadow-sm: 0 8px 20px rgba(85, 98, 157, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
       --radius-md: 16px;
+      --radius-sm: 14px;
     }
 
     * {
@@ -37,56 +44,80 @@
       font-family: Arial, Helvetica, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at top right, rgba(108, 99, 255, 0.14), transparent 22%),
-        radial-gradient(circle at 15% 10%, rgba(65, 214, 188, 0.18), transparent 18%),
-        radial-gradient(circle at 90% 85%, rgba(255, 140, 102, 0.16), transparent 18%),
-        linear-gradient(180deg, #f9fbff 0%, #eef4ff 100%);
+        radial-gradient(circle at 10% 10%, rgba(40, 199, 183, 0.16), transparent 18%),
+        radial-gradient(circle at 88% 12%, rgba(108, 99, 255, 0.18), transparent 20%),
+        radial-gradient(circle at 85% 82%, rgba(255, 140, 102, 0.14), transparent 18%),
+        linear-gradient(180deg, #fbfcff 0%, #eef4ff 100%);
+      scroll-behavior: smooth;
     }
 
     body {
-      padding: 28px 18px 56px;
+      padding: 24px 18px 60px;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
     .hero,
     .section-card,
+    .stat-card,
     .example-card,
-    .tips-card {
+    .tips-card,
+    .value-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .hero {
+      position: relative;
+      overflow: hidden;
       border-radius: var(--radius-xl);
       padding: 34px;
       margin-bottom: 22px;
-      position: relative;
-      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto auto -110px -80px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(108, 99, 255, 0.18), transparent 66%);
+      pointer-events: none;
     }
 
     .hero::after {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 240px;
-      left: -60px;
-      bottom: -100px;
-      background: radial-gradient(circle, rgba(108, 99, 255, 0.18), transparent 65%);
+      inset: -90px -70px auto auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(40, 199, 183, 0.18), transparent 66%);
       pointer-events: none;
     }
 
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
     .eyebrow {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: #eef0ff;
+      background: #eef1ff;
       color: var(--primary);
       font-size: 13px;
       font-weight: bold;
@@ -94,31 +125,137 @@
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: 44px;
-      line-height: 1.08;
-      letter-spacing: -0.8px;
-      max-width: 12ch;
+      margin: 0 0 14px;
+      font-size: 50px;
+      line-height: 1.02;
+      letter-spacing: -1.2px;
+      max-width: 11ch;
     }
 
     .hero-text {
       margin: 0;
       font-size: 18px;
-      line-height: 1.8;
+      line-height: 1.85;
       color: var(--muted);
       max-width: 64ch;
     }
 
     .hero-note {
-      margin-top: 20px;
+      margin-top: 18px;
       display: inline-block;
-      padding: 12px 14px;
+      padding: 13px 15px;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(65,214,188,0.12));
-      color: #32406b;
+      background: linear-gradient(135deg, rgba(108,99,255,0.09), rgba(40,199,183,0.10));
+      color: #33406d;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.75;
       border: 1px solid rgba(108,99,255,0.12);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(95,108,151,0.12);
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+      color: #39456f;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .value-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 20px;
+      padding: 18px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(85, 98, 157, 0.14);
+    }
+
+    .value-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .icon-bubble {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex: 0 0 auto;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55);
+    }
+
+    .icon-purple { background: linear-gradient(135deg, rgba(108,99,255,0.18), rgba(108,99,255,0.08)); }
+    .icon-teal { background: linear-gradient(135deg, rgba(40,199,183,0.22), rgba(40,199,183,0.08)); }
+    .icon-orange { background: linear-gradient(135deg, rgba(255,140,102,0.22), rgba(255,140,102,0.08)); }
+
+    .value-card h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .value-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .stat-card {
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(255,255,255,0.9);
+      text-align: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(85, 98, 157, 0.14);
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
     }
 
     .section-card {
@@ -129,16 +266,16 @@
 
     .section-title {
       margin: 0 0 10px;
-      font-size: 30px;
-      letter-spacing: -0.3px;
+      font-size: 32px;
+      letter-spacing: -0.5px;
     }
 
     .section-subtitle {
       margin: 0 0 24px;
       color: var(--muted);
-      line-height: 1.8;
+      line-height: 1.85;
       font-size: 16px;
-      max-width: 72ch;
+      max-width: 74ch;
     }
 
     .examples-grid {
@@ -148,22 +285,29 @@
     }
 
     .example-card {
+      position: relative;
+      overflow: hidden;
       border-radius: var(--radius-lg);
       padding: 20px;
       background: rgba(255,255,255,0.92);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .example-card h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      color: #20274b;
+    .example-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(85, 98, 157, 0.13);
+      border-color: rgba(108,99,255,0.22);
     }
 
-    .example-card p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.75;
-      font-size: 15px;
+    .example-card::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      left: -20px;
+      bottom: -20px;
+      background: radial-gradient(circle, rgba(108,99,255,0.08), transparent 70%);
+      pointer-events: none;
     }
 
     .example-badge {
@@ -177,11 +321,24 @@
       color: #5d57d8;
     }
 
+    .example-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #20274b;
+    }
+
+    .example-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.78;
+      font-size: 15px;
+    }
+
     .tips-card {
       margin-top: 18px;
       border-radius: var(--radius-lg);
       padding: 20px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(248,250,255,0.96));
+      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(248,250,255,0.98));
     }
 
     .tips-card h3 {
@@ -199,7 +356,7 @@
 
     .form-layout {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 22px;
       align-items: start;
     }
@@ -210,7 +367,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 24px;
-      box-shadow: 0 12px 30px rgba(92, 102, 160, 0.08);
+      box-shadow: var(--shadow-sm);
     }
 
     .field {
@@ -233,11 +390,11 @@
       border-radius: 16px;
       padding: 16px;
       font-size: 15px;
-      line-height: 1.75;
+      line-height: 1.8;
       background: #fbfcff;
       color: var(--text);
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
     }
 
     textarea::placeholder {
@@ -248,6 +405,7 @@
       border-color: rgba(108, 99, 255, 0.42);
       box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.08);
       background: #ffffff;
+      transform: translateY(-1px);
     }
 
     .actions {
@@ -264,27 +422,36 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
     button:hover {
       transform: translateY(-1px);
     }
 
+    button:active {
+      transform: translateY(0);
+    }
+
     .primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), #8179ff);
       color: white;
-      box-shadow: 0 10px 24px rgba(108,99,255,0.22);
+      box-shadow: 0 14px 28px rgba(108,99,255,0.24);
     }
 
     .primary:hover {
-      background: var(--primary-hover);
+      background: linear-gradient(135deg, var(--primary-hover), #766dff);
+      box-shadow: 0 16px 30px rgba(108,99,255,0.28);
     }
 
     .ghost {
       background: transparent;
       color: var(--muted);
       border: 1px dashed rgba(108,99,255,0.24);
+    }
+
+    .ghost:hover {
+      background: rgba(108,99,255,0.04);
     }
 
     .status {
@@ -308,6 +475,12 @@
       background: linear-gradient(180deg, #f8faff, #f2f6ff);
       border: 1px solid rgba(108,99,255,0.10);
       margin-bottom: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mini-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(85, 98, 157, 0.10);
     }
 
     .mini-box h3 {
@@ -334,6 +507,16 @@
       line-height: 1.8;
     }
 
+    .anchor-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .anchor-link:hover {
+      text-decoration: underline;
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -346,20 +529,26 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 900px) {
-      h1 {
-        font-size: 36px;
+    @media (max-width: 980px) {
+      .hero-grid,
+      .form-layout,
+      .examples-grid {
+        grid-template-columns: 1fr;
       }
 
-      .examples-grid,
-      .form-layout {
+      h1 {
+        font-size: 40px;
+        max-width: 14ch;
+      }
+
+      .stats-grid {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 560px) {
       body {
-        padding: 16px 12px 40px;
+        padding: 14px 12px 40px;
       }
 
       .hero,
@@ -370,7 +559,7 @@
       }
 
       h1 {
-        font-size: 30px;
+        font-size: 32px;
       }
 
       .hero-text,
@@ -378,12 +567,18 @@
         font-size: 16px;
       }
 
-      .actions {
+      .actions,
+      .hero-cta-row {
         flex-direction: column;
       }
 
       button {
         width: 100%;
+      }
+
+      .hero-chip {
+        width: 100%;
+        justify-content: center;
       }
     }
 
@@ -394,8 +589,17 @@
         transition: none;
       }
 
-      button {
+      button,
+      .example-card,
+      .mini-box,
+      .value-card,
+      .stat-card,
+      textarea {
         transition: none;
+      }
+
+      html, body {
+        scroll-behavior: auto;
       }
     }
   </style>
@@ -403,19 +607,69 @@
 <body>
   <div class="container">
     <section class="hero reveal">
-      <div class="eyebrow">סדנה מקדימה | Vibe Coding לאתרי ווב</div>
-      <h1>לא מגיעים עם רעיון. מגיעים עם פער.</h1>
-      <p class="hero-text">
-        לפני הסדנה, אני רוצה שתזהו משהו בחיים שלכם שמתבצע היום בצורה ידנית,
-        מסורבלת או מתסכלת — ותחשבו איך אתר ווב פשוט יכול לשפר אותו.
-        המטרה היא לא להמציא אפליקציה מגניבה, אלא למצוא בעיה ששווה לפתור.
-      </p>
-      <div class="hero-note">
-        בסדנה עצמה ניקח פער אמיתי, נאפיין אותו, ונבנה עבורו פתרון בווב באמצעות vibe coding.
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">⚡ סדנה מקדימה | Vibe Coding לאתרי ווב</div>
+          <h1>הפער הבא שלכם יכול להפוך לכלי עובד.</h1>
+          <p class="hero-text">
+            לפני הסדנה, אני רוצה שתזהו משהו בחיים שלכם שמתבצע היום בצורה ידנית,
+            מסורבלת או מתסכלת — ותחשבו איך אתר ווב פשוט יכול לשפר אותו.
+            המטרה היא לא להמציא רעיון גנרי, אלא למצוא בעיה אמיתית ששווה לפתור.
+          </p>
+          <div class="hero-note">
+            בסדנה עצמה ניקח פער אמיתי, נעבור דרך אפיון חד, ונבנה עבורו פתרון באמצעות vibe coding.
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card reveal">
+              <span class="stat-number">3</span>
+              <span class="stat-label">שאלות קצרות כדי לחדד את הפער</span>
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-number">1</span>
+              <span class="stat-label">בעיה אמיתית ששווה להפוך לכלי</span>
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-number">0</span>
+              <span class="stat-label">צורך לדעת קוד לפני הסדנה</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a class="hero-chip anchor-link" href="#examples">💡 תנו לי דוגמאות טובות</a>
+            <a class="hero-chip anchor-link" href="#mission">📝 אני רוצה למלא את המשימה</a>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="value-card reveal">
+            <div class="value-top">
+              <div class="icon-bubble icon-purple">🎯</div>
+              <h3>לא רעיון יפה. פער חד</h3>
+            </div>
+            <p>המטרה היא לזהות חיכוך אמיתי מהחיים, לא להמציא אפליקציה “מגניבה” בלי שימוש.</p>
+          </div>
+
+          <div class="value-card reveal">
+            <div class="value-top">
+              <div class="icon-bubble icon-teal">⚙️</div>
+              <h3>משהו שאתם כבר עושים ידנית</h3>
+            </div>
+            <p>אם אתם היום מנהלים אותו בפתקים, בראש, בוואטסאפ או באקסל — כנראה יש כאן פוטנציאל.</p>
+          </div>
+
+          <div class="value-card reveal">
+            <div class="value-top">
+              <div class="icon-bubble icon-orange">🚀</div>
+              <h3>מגיעים לסדנה עם חומר אמיתי</h3>
+            </div>
+            <p>כך לא תבנו משהו גנרי, אלא תוצר שיכול באמת לעבוד עבורכם גם אחרי הסדנה.</p>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="section-card reveal">
+    <section id="examples" class="section-card reveal">
       <h2 class="section-title">דוגמאות לפערים שאתר ווב יכול לפתור</h2>
       <p class="section-subtitle">
         לפני שאתם ממלאים את משימת החקר, הנה כמה כיוונים טובים. הרעיון הוא לא להעתיק דוגמה,
@@ -427,7 +681,7 @@
           <div class="example-badge">פרודוקטיביות אישית</div>
           <h3>דברים שמתפזרים בין כמה מקומות</h3>
           <p>
-            משימות, מעקב אימונים, שקילות, הרגלים, רעיונות, רשימות קנייה, או הוצאות —
+            משימות, מעקב אימונים, שקילות, הרגלים, רעיונות, רשימות קנייה או הוצאות —
             היום זה מפוזר בין פתקים, צילומי מסך, וואטסאפ וזיכרון.
           </p>
         </article>
@@ -471,7 +725,7 @@
       </div>
     </section>
 
-    <section class="section-card reveal">
+    <section id="mission" class="section-card reveal">
       <h2 class="section-title">משימת החקר שלכם</h2>
       <p class="section-subtitle">
         עכשיו, אחרי שראיתם דוגמאות, מלאו את שלוש השאלות. לאחר המילוי יש ללחוץ על
@@ -608,7 +862,9 @@ ${data.current || "-"}
 ${data.pain || "-"}
 
 3. איך זה היה נראה אם זה היה מושלם?
-${data.ideal || "-"}`;
+${data.ideal || "-"}
+
+נשלח מתוך משימת החקר לסדנה`;
 
       const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank");
