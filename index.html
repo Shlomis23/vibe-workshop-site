@@ -281,15 +281,6 @@
       background: var(--primary-hover);
     }
 
-    .secondary {
-      background: var(--secondary);
-      color: #33406d;
-    }
-
-    .secondary:hover {
-      background: var(--secondary-hover);
-    }
-
     .ghost {
       background: transparent;
       color: var(--muted);
@@ -483,8 +474,8 @@
     <section class="section-card reveal">
       <h2 class="section-title">משימת החקר שלכם</h2>
       <p class="section-subtitle">
-        עכשיו, אחרי שראיתם דוגמאות, מלאו את שלוש השאלות. אפשר לשמור את הרעיון על המכשיר שלכם,
-        ואפשר גם לשלוח אותו לעצמכם בוואטסאפ כדי להגיע איתו מוכן לסדנה.
+        עכשיו, אחרי שראיתם דוגמאות, מלאו את שלוש השאלות. לאחר המילוי יש ללחוץ על
+        כפתור "שלח בוואטסאפ" ולשלוח את המשימה לקבוצת הצוות.
       </p>
 
       <div class="form-layout">
@@ -505,16 +496,15 @@
           </div>
 
           <div class="actions">
-            <button class="primary" onclick="saveIdea()">שמור לי את הרעיון</button>
-            <button class="secondary" onclick="sendToWhatsApp()">שלח לעצמי בוואטסאפ</button>
-            <button class="ghost" onclick="clearIdea()">נקה הכל</button>
+            <button class="primary" onclick="sendToWhatsApp()">שלח בוואטסאפ</button>
+            <button class="ghost" onclick="clearIdea()">נקה רעיון</button>
           </div>
 
           <div id="status" class="status"></div>
 
           <div class="footer-note">
-            השמירה המקומית נשמרת רק באותו מכשיר ובאותו דפדפן.
-            שליחה לוואטסאפ פותחת הודעה מוכנה מראש — אתם בוחרים למי לשלוח ולוחצים שליחה.
+            הרעיון נשמר אוטומטית על המכשיר בזמן שליחה בוואטסאפ, וייטען מחדש בכניסה הבאה
+            מאותו מכשיר ואותו דפדפן.
           </div>
         </div>
 
@@ -566,21 +556,12 @@
       if (type) status.classList.add(type);
     }
 
-    function saveIdea() {
-      const data = getFields();
-
-      if (!data.current && !data.pain && !data.ideal) {
-        setStatus("אין עדיין מה לשמור. מלא לפחות שדה אחד.", "warning");
-        return;
-      }
-
+    function persistIdea(data) {
       const payload = {
         ...data,
         savedAt: new Date().toISOString()
       };
-
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      setStatus("נשמר בהצלחה על המכשיר הזה. בכניסה חוזרת מאותו דפדפן, הרעיון יחכה לכם כאן.", "success");
     }
 
     function loadIdea() {
@@ -604,16 +585,18 @@
       document.getElementById("q1").value = "";
       document.getElementById("q2").value = "";
       document.getElementById("q3").value = "";
-      setStatus("הטיוטה נוקתה מהמכשיר הזה.");
+      setStatus("הרעיון נוקה מהמכשיר הזה.");
     }
 
     function sendToWhatsApp() {
       const data = getFields();
 
       if (!data.current && !data.pain && !data.ideal) {
-        setStatus("כדאי למלא לפחות חלק מהרעיונות לפני שליחה לוואטסאפ.", "warning");
+        setStatus("כדאי למלא לפחות חלק מהמשימה לפני שליחה בוואטסאפ.", "warning");
         return;
       }
+
+      persistIdea(data);
 
       const message =
 `משימת החקר שלי לסדנה
@@ -629,7 +612,7 @@ ${data.ideal || "-"}`;
 
       const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank");
-      setStatus("נפתחה הודעה מוכנה בוואטסאפ.", "success");
+      setStatus("הרעיון נשמר ונפתחה הודעה מוכנה בוואטסאפ.", "success");
     }
 
     function setupRevealAnimations() {
