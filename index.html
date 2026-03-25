@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>משימת חקר לסדנה | בונים כלי אמיתי</title>
+  <meta name="description" content="משימת חקר מקדימה לסדנה על בניית אתרי ווב באמצעות vibe coding" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.12);
+      --text: #f3f6ff;
+      --muted: #b6c0db;
+      --primary: #7c9cff;
+      --primary-hover: #93adff;
+      --secondary: rgba(255,255,255,0.08);
+      --success: #35c48b;
+      --warning: #ffcc66;
+      --shadow: 0 20px 50px rgba(0,0,0,0.25);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(124,156,255,0.18), transparent 25%),
+        radial-gradient(circle at top left, rgba(53,196,139,0.10), transparent 20%),
+        linear-gradient(180deg, #0a0f1d 0%, #111831 100%);
+      color: var(--text);
+      min-height: 100%;
+    }
+
+    body {
+      padding: 32px 18px 60px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .card,
+    .example-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: 30px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      color: #dfe7ff;
+      background: rgba(124,156,255,0.16);
+      border: 1px solid rgba(124,156,255,0.25);
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: -0.8px;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .hero-side {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .mini-title {
+      font-size: 16px;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding-right: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .deadline {
+      margin-top: 8px;
+      background: rgba(53,196,139,0.12);
+      border: 1px solid rgba(53,196,139,0.25);
+      color: #dff8ee;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      padding: 26px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+    }
+
+    .section-text {
+      margin: 0 0 22px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 118px;
+      resize: vertical;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 15px;
+      line-height: 1.7;
+      background: rgba(7, 11, 24, 0.45);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    textarea::placeholder {
+      color: #95a0c0;
+    }
+
+    textarea:focus {
+      border-color: rgba(124,156,255,0.7);
+      background: rgba(7, 11, 24, 0.7);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #0b1020;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button.secondary {
+      background: var(--secondary);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed rgba(255,255,255,0.16);
+    }
+
+    .status {
+      margin-top: 16px;
+      min-height: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .status.success {
+      color: #b8f1dc;
+    }
+
+    .status.warning {
+      color: #ffe3a0;
+    }
+
+    .examples {
+      display: grid;
+      gap: 14px;
+    }
+
+    .example-card {
+      padding: 18px;
+    }
+
+    .example-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .example-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .tips {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .tips h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .tips ul {
+      margin: 0;
+      padding-right: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: #9eabc9;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 18px 12px 40px;
+      }
+
+      .hero-main,
+      .hero-side,
+      .card {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">סדנה מקדימה | Vibe Coding לאתרי ווב</div>
+        <h1>מוצאים פער אמיתי ובונים לו פתרון</h1>
+        <p class="subtitle">
+          לפני הסדנה, אני רוצה שתזהו משהו בחיים שלכם שמתבצע היום בצורה ידנית,
+          מסורבלת או מתסכלת — ותחשבו איך אתר ווב פשוט יכול לשפר אותו.
+          המטרה היא לא להמציא אפליקציה מגניבה, אלא למצוא בעיה ששווה לפתור.
+        </p>
+      </div>
+
+      <aside class="hero-side">
+        <div>
+          <h2 class="mini-title">מה צריך להביא לסדנה?</h2>
+          <ul class="mini-list">
+            <li>פער אחד אמיתי מהחיים האישיים או מהעבודה</li>
+            <li>תיאור קצר של המצב היום</li>
+            <li>מה מתסכל או לא יעיל בתהליך</li>
+            <li>איך פתרון טוב היה נראה</li>
+          </ul>
+        </div>
+
+        <div class="deadline">
+          תחשבו פשוט: מה אתם עושים שוב ושוב, איפה אתם מתפזרים,
+          ואיזה כלי קטן היה יכול לחסוך לכם זמן, בלגן או חיכוך.
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2 class="section-title">משימת החקר שלכם</h2>
+        <p class="section-text">
+          מלאו את שלוש השאלות. אפשר לשמור את הרעיון במכשיר שלכם,
+          ואפשר גם לשלוח אותו לעצמכם בוואטסאפ כדי להגיע איתו מוכן לסדנה.
+        </p>
+
+        <div class="field">
+          <label for="q1">1. מה אני עושה היום?</label>
+          <textarea id="q1" placeholder="למשל: אני מנהל משימות בכמה מקומות שונים, חלק בוואטסאפ, חלק בפתקים וחלק בראש..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="q2">2. מה מתסכל בזה?</label>
+          <textarea id="q2" placeholder="למשל: אני שוכח דברים, אין לי תמונה מסודרת, ואני מבזבז זמן על חיפוש ומעקב..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="q3">3. איך זה היה נראה אם זה היה מושלם?</label>
+          <textarea id="q3" placeholder="למשל: אתר פשוט שבו אני מזין הכל במקום אחד, רואה סדר עדיפויות, ומסמן בקלות מה נסגר ומה דורש מעקב..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="primary" onclick="saveIdea()">שמור לי את הרעיון</button>
+          <button class="secondary" onclick="sendToWhatsApp()">שלח לעצמי בוואטסאפ</button>
+          <button class="ghost" onclick="clearIdea()">נקה הכל</button>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="footer-note">
+          שימו לב: השמירה המקומית נשמרת רק באותו מכשיר ובאותו דפדפן.
+          שליחה לוואטסאפ פותחת הודעה מוכנה מראש — אתם בוחרים למי לשלוח ולוחצים שליחה.
+        </div>
+      </div>
+
+      <div>
+        <div class="examples">
+          <div class="example-card">
+            <h3>מעקב אישי שמתפזר</h3>
+            <p>
+              אימונים, שקילות, קריאה, הוצאות, מעקב שתייה או הרגלים —
+              היום זה לרוב מפוזר בין פתקים, צילומי מסך וזיכרון.
+            </p>
+          </div>
+
+          <div class="example-card">
+            <h3>דברים שחוזרים על עצמם</h3>
+            <p>
+              תכנון שבוע, רשימות קנייה, מעקב אחרי משימות, מעקב אחרי פניות,
+              או משהו שאתם כל פעם "מסדרים מחדש" ידנית.
+            </p>
+          </div>
+
+          <div class="example-card">
+            <h3>חוסר בהירות והחלטות</h3>
+            <p>
+              קשה לדעת מה חשוב עכשיו, מה נדחה יותר מדי, או מה בכלל נשכח.
+              אתר טוב יכול להפוך בלגן לתמונה ברורה.
+            </p>
+          </div>
+        </div>
+
+        <div class="tips">
+          <h3>איך לזהות פער טוב?</h3>
+          <ul>
+            <li>זה משהו שחוזר על עצמו</li>
+            <li>זה גוזל זמן או יוצר חיכוך</li>
+            <li>היום אתם מנהלים את זה ידנית</li>
+            <li>פתרון פשוט באמת היה משפר לכם את היום</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "vibe_workshop_idea";
+
+    function getFields() {
+      return {
+        current: document.getElementById("q1").value.trim(),
+        pain: document.getElementById("q2").value.trim(),
+        ideal: document.getElementById("q3").value.trim()
+      };
+    }
+
+    function setStatus(message, type = "") {
+      const status = document.getElementById("status");
+      status.textContent = message;
+      status.className = "status";
+      if (type) {
+        status.classList.add(type);
+      }
+    }
+
+    function saveIdea() {
+      const data = getFields();
+
+      if (!data.current && !data.pain && !data.ideal) {
+        setStatus("אין עדיין מה לשמור. מלא לפחות שדה אחד.", "warning");
+        return;
+      }
+
+      const payload = {
+        ...data,
+        savedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      setStatus("נשמר בהצלחה על המכשיר הזה. בכניסה חוזרת מאותו דפדפן, הרעיון יחכה לכם כאן.", "success");
+    }
+
+    function loadIdea() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+
+      try {
+        const data = JSON.parse(raw);
+        document.getElementById("q1").value = data.current || "";
+        document.getElementById("q2").value = data.pain || "";
+        document.getElementById("q3").value = data.ideal || "";
+
+        setStatus("מצאתי טיוטה שמורה מהפעם הקודמת.", "success");
+      } catch (error) {
+        console.error("Failed to load saved idea:", error);
+        setStatus("הייתה בעיה בטעינת הטיוטה השמורה.", "warning");
+      }
+    }
+
+    function clearIdea() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("q1").value = "";
+      document.getElementById("q2").value = "";
+      document.getElementById("q3").value = "";
+      setStatus("הטיוטה נוקתה מהמכשיר הזה.");
+    }
+
+    function sendToWhatsApp() {
+      const data = getFields();
+
+      if (!data.current && !data.pain && !data.ideal) {
+        setStatus("כדאי למלא לפחות חלק מהרעיונות לפני שליחה לוואטסאפ.", "warning");
+        return;
+      }
+
+      const message =
+`משימת החקר שלי לסדנה
+
+1. מה אני עושה היום?
+${data.current || "-"}
+
+2. מה מתסכל בזה?
+${data.pain || "-"}
+
+3. איך זה היה נראה אם זה היה מושלם?
+${data.ideal || "-"}`;
+
+      const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+      setStatus("נפתחה הודעה מוכנה בוואטסאפ.", "success");
+    }
+
+    window.addEventListener("DOMContentLoaded", loadIdea);
+  </script>
+</body>
+</html>
